@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Luxor Inmobiliaria · Demostración de publicaciones</title>
+<meta name="description" content="Prueba cómo Luxor gestiona avisos de propiedades en su web y en Portal Inmobiliario de Mercado Libre Chile. Demostración interactiva con datos ficticios.">
+<link rel="icon" href="assets/luxor.png">
+<link rel="stylesheet" href="demo.css">
+<script defer src="demo.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="restart" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7.3M3 4v7h7"/></symbol>
+ <symbol id="pen" viewBox="0 0 24 24"><path d="m4 15-1 6 6-1L21 8l-5-5L4 15Zm9-9 5 5"/></symbol>
+ <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 4-8 12-8-8-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+ <symbol id="area" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6M8 16l8-8"/></symbol>
+ <symbol id="bed" viewBox="0 0 24 24"><path d="M2 19v-7h20v7M4 12V6h16v6M2 16h20M7 12V9h3v3M14 12V9h3v3"/></symbol>
+ <symbol id="bath" viewBox="0 0 24 24"><path d="M2 12h20m-19 0 1 4q1 3 4 3h8q3 0 4-3l1-4M6 19v2m12-2v2M5 12V5a2 2 0 0 1 4 0m-2 2h4"/></symbol>
+ <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+<header>
+ <div class="wrap top">
+  <a href="#demo" aria-label="Luxor Inmobiliaria, inicio"><img class="logo" src="assets/luxor.png" width="570" height="313" alt="Luxor Inmobiliaria"></a>
+  <nav aria-label="Navegación principal">
+   <a href="#demo" aria-current="location">Demostración</a>
+   <a href="#panel">Panel de gestión</a>
+   <a href="#preguntas">Preguntas</a>
+  </nav>
+  <button id="reset" class="ghost"><svg aria-hidden="true"><use href="#restart"/></svg>Reiniciar demo</button>
+ </div>
+</header>
+<main>
+ <section id="demo">
+  <div class="wrap hero">
+   <div class="intro">
+    <div class="kicker">Demostración interactiva</div>
+    <h1>Una propiedad,<br><span>dos canales.</span></h1>
+    <p>Elige dónde publicar esta propiedad de ejemplo y comprueba cómo se actualiza el aviso en cada canal.</p>
+   </div>
+   <article class="property" aria-label="Ficha de ejemplo">
+    <div class="photo">
+     <img src="assets/6.jpg" id="cover" alt="Casa con piscina y terraza cubierta" width="1920" height="1280" fetchpriority="high">
+     <span class="tag" id="operation">Venta</span>
+     <button id="prev" aria-label="Foto anterior"><svg aria-hidden="true"><use href="#next"/></svg></button>
+     <button id="nextPhoto" aria-label="Foto siguiente"><svg aria-hidden="true"><use href="#next"/></svg></button>
+     <span class="counter" id="count" aria-live="polite">1 / 4</span>
+    </div>
+    <div class="cardBody">
+     <div class="between">
+      <strong id="price">UF 12.500</strong>
+      <button class="editLink" id="edit"><svg aria-hidden="true"><use href="#pen"/></svg>Editar ficha</button>
+     </div>
+     <h2 id="title">Casa con piscina y terraza</h2>
+     <p class="line"><svg aria-hidden="true"><use href="#pin"/></svg><span id="zone">Las Condes, Santiago</span></p>
+     <div class="specs">
+      <span><svg aria-hidden="true"><use href="#area"/></svg><span id="size">240 m²</span></span>
+      <span><svg aria-hidden="true"><use href="#bed"/></svg><span id="beds">4 dorm.</span></span>
+      <span><svg aria-hidden="true"><use href="#bath"/></svg><span id="baths">3 baños</span></span>
+     </div>
+    </div>
+   </article>
+   <div class="controls">
+    <fieldset>
+     <legend>Canales de publicación</legend>
+     <label><span class="mark">LX</span><span><b>Luxor Inmobiliaria</b><small>Sitio web propio</small></span><input type="checkbox" id="lux" checked></label>
+     <label><span class="mark portal">PI</span><span><b>Portal Inmobiliario</b><small>Mercado Libre Chile</small></span><input type="checkbox" id="pi" checked></label>
+    </fieldset>
+    <button class="primary" id="publish"><span>Simular publicación</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <p class="note"><svg aria-hidden="true"><use href="#info"/></svg><span id="note">Datos ficticios. No se envían avisos ni se consumen cupos.</span></p>
+   </div>
+  </div>
+  <div class="wrap result" id="result" hidden>
+   <div class="between"><h2 tabindex="-1" id="resultHeading">Estado de publicación</h2><span class="badge">Simulación</span></div>
+   <p id="feedback" role="status"></p>
+   <div id="rows"></div>
+  </div>
+  <div class="sr" role="status" id="announce"></div>
+ </section>
+ <section id="panel" class="wrap tour">
+  <div>
+   <div class="kicker">Panel de gestión</div>
+   <h2>Así se trabaja en Luxor</h2>
+   <p>Explora las capturas del prototipo con propiedades de ejemplo.</p>
+   <div class="steps" role="group" aria-label="Captura que quieres ver">
+    <button aria-pressed="true" data-shot="resumen"><span>01</span>Resumen<svg aria-hidden="true"><use href="#next"/></svg></button>
+    <button aria-pressed="false" data-shot="ficha"><span>02</span>Ficha y canales<svg aria-hidden="true"><use href="#next"/></svg></button>
+    <button aria-pressed="false" data-shot="integraciones"><span>03</span>Integraciones<svg aria-hidden="true"><use href="#next"/></svg></button>
+   </div>
+  </div>
+  <figure>
+   <button class="screen" id="zoom" aria-label="Ampliar captura del panel"><img width="1440" height="935" loading="lazy" src="assets/resumen.png" id="shot" alt="Resumen de administración con cuatro fichas ficticias"><span><svg aria-hidden="true"><use href="#expand"/></svg>Ampliar</span></button>
+   <figcaption id="caption" aria-live="polite">El equipo revisa las propiedades publicadas y las que están en pausa.</figcaption>
+  </figure>
+ </section>
+ <section id="preguntas"><div class="wrap faq">
+  <div><div class="kicker">Sobre la integración</div><h2>Preguntas frecuentes</h2></div>
+  <div>
+   <details open><summary>¿Qué hará la aplicación?</summary><p>El equipo de Luxor podrá crear, editar, pausar y reactivar avisos desde una sola ficha. Al vincular una publicación de Portal Inmobiliario, Luxor conservará su identificador para actualizarla sin crear otra.</p></details>
+   <details><summary>¿Cómo se conectará con Mercado Libre?</summary><p>El titular autorizará la aplicación en Mercado Libre. El piloto consulta los cupos y avisos de la cuenta de prueba y permite importar propiedades en pausa para revisarlas. La validación con la API oficial está pendiente.</p></details>
+   <details><summary>¿Se publica algo al probar esta página?</summary><p>No. Esta demostración funciona en tu navegador, sin iniciar sesión ni conectar con el portal. Los cambios se descartan al recargar o reiniciar la demo.</p></details>
+  </div>
+ </div></section>
+</main>
+<footer class="wrap between"><strong>Luxor Inmobiliaria</strong><a href="#demo">Volver al inicio ↑</a></footer>
+<dialog id="editor" aria-labelledby="editorTitle">
+ <form id="fields" autocomplete="off">
+  <div class="between"><h2 id="editorTitle">Editar ficha</h2><button type="button" class="close" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+  <p>Modifica el ejemplo. Usa solo datos ficticios.</p>
+  <div class="grid">
+   <label class="wide">Título<input name="name" required maxlength="65" pattern=".*\S.*"></label>
+   <label>Operación<select name="op"><option>Venta</option><option>Arriendo</option></select></label>
+   <label>Moneda<select name="currency"><option>UF</option><option>CLP</option></select></label>
+   <label>Precio<input type="number" name="price" min="0.01" step="0.01" max="99999999999" required></label>
+   <label>Comuna<select name="zone"><option>Las Condes</option><option>Providencia</option><option>La Reina</option><option>Ñuñoa</option></select></label>
+   <label>Superficie (m²)<input type="number" name="area" min="1" max="99999" required></label>
+   <label>Dormitorios<input type="number" name="beds" min="0" max="20" required></label>
+   <label>Baños<input type="number" name="baths" min="1" max="20" required></label>
+   <label>Foto de portada<select name="cover"><option value="0">Piscina</option><option value="1">Living</option><option value="2">Comedor</option><option value="3">Jardín</option></select></label>
+  </div>
+  <div class="buttons"><button type="button" data-close class="ghost">Cancelar</button><button class="primary">Guardar cambios</button></div>
+ </form>
+</dialog>
+<dialog id="viewer" aria-labelledby="viewTitle">
+ <div class="between"><h2 id="viewTitle">Panel de gestión</h2><button data-close class="close" aria-label="Cerrar captura"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+ <div class="scroll"><img id="large" alt=""></div>
+</dialog>
+<noscript>Activa JavaScript para probar la publicación. Las capturas del panel se pueden consultar sin iniciar sesión.</noscript>
+</body>
+</html>
